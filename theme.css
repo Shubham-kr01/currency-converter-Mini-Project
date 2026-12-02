@@ -1,0 +1,127 @@
+body.light {
+  --bg: #f2f5ff;
+  --panel: rgba(255, 255, 255, .86);
+  --panel2: #fff;
+  --line: rgba(77, 89, 139, .2);
+  --text: #202642;
+  --muted: #66708e;
+  --purple: #7657c7;
+  --cyan: #1686aa;
+  --green: #168052;
+  --shadow: 0 18px 65px rgba(48, 55, 110, .12);
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.light .space-scene {
+  background: linear-gradient(135deg, #e8efff, #faf8ff 54%, #e5f4ff);
+}
+
+body.light .star-field { opacity: .14; }
+body.light .nebula { opacity: .1; }
+body.light .galaxy,
+body.light .planet,
+body.light .earth-horizon,
+body.light .orbit { opacity: .08; }
+
+body.light .topbar { border-color: rgba(77, 89, 139, .16); }
+body.light .brand { color: #252b49; }
+body.light .nav-link { color: #505978; }
+body.light .nav-link.active,
+body.light .nav-link:hover { color: #fff; }
+body.light .icon-button,
+body.light .mobile-menu {
+  background: rgba(255, 255, 255, .8);
+  color: #343a59;
+}
+
+body.light .eyebrow,
+body.light .hero-copy p,
+body.light .section-heading p,
+body.light .currency-side label,
+body.light .conversion-meta,
+body.light .converter-footer,
+body.light .inline-control,
+body.light .small-note,
+body.light .empty-state { color: #596382; }
+
+body.light .glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .94), rgba(245, 247, 255, .94));
+  border-color: var(--line);
+  box-shadow: var(--shadow), inset 0 1px 0 #fff;
+}
+
+body.light .select-wrap {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(77, 89, 139, .24);
+}
+body.light .select-wrap select { color: #252b49; }
+body.light .select-wrap option,
+body.light .inline-control select {
+  background: #fff;
+  color: #252b49;
+}
+body.light .chevron { color: #535d7d; }
+
+body.light .amount-input,
+body.light .amount-output {
+  background: linear-gradient(110deg, #fff, #f0f3ff);
+  border-color: rgba(77, 89, 139, .24);
+  box-shadow: inset 0 2px 9px rgba(48, 55, 110, .08);
+  color: #202642;
+}
+body.light .updated-at { color: #697391; }
+body.light .converter-footer { border-color: rgba(77, 89, 139, .14); }
+body.light .text-button { color: #694ab8; }
+body.light .error-message { color: #b4233b; }
+
+body.light .orbit-label {
+  background: rgba(255, 255, 255, .9);
+  border-color: rgba(77, 89, 139, .2);
+  color: #252b49;
+  box-shadow: 0 6px 18px rgba(48, 55, 110, .12);
+}
+body.light .orbit-label small { color: #596382; }
+body.light .quick-card {
+  background: linear-gradient(145deg, #fff, #eef1ff);
+  border-color: rgba(77, 89, 139, .2);
+  color: #353b5b;
+}
+body.light .quick-icon { color: #694ab8; }
+body.light .quote-card p { color: #343a59; }
+
+body.light th {
+  background: rgba(94, 105, 154, .06);
+  color: #596382;
+}
+body.light td { color: #303653; }
+body.light th,
+body.light td { border-color: rgba(77, 89, 139, .12); }
+body.light .table-action {
+  background: rgba(94, 105, 154, .06);
+  color: #59429b;
+}
+body.light .outline-button { color: #393f60; }
+body.light footer {
+  border-color: rgba(77, 89, 139, .16);
+  color: #66708e;
+}
+
+body.light .modal {
+  background: linear-gradient(145deg, #fff, #f0f2ff);
+  color: #202642;
+}
+body.light .modal p,
+body.light .modal label { color: #596382; }
+body.light .modal input {
+  background: #fff;
+  border-color: rgba(77, 89, 139, .24);
+  color: #202642;
+}
+body.light .modal-close { color: #343a59; }
+body.light .toast {
+  background: #fff;
+  border-color: rgba(77, 89, 139, .25);
+  color: #252b49;
+  box-shadow: 0 10px 35px rgba(48, 55, 110, .16);
+}

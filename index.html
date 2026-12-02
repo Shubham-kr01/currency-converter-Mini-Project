@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08091d">
+  <meta name="description" content="CosmicConvert — a currency converter for a world without borders.">
+  <title>CosmicConvert — Exchange Beyond Borders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="space-scene" aria-hidden="true">
+    <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+    <div class="galaxy"></div><div class="planet"></div>
+    <div class="earth-horizon"></div><div class="star-field" id="starField"></div>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-page="convert" aria-label="CosmicConvert home">
+        <span class="brand-mark">◉</span><span>Cosmic<span class="brand-accent">Convert</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="convert">Convert</button>
+        <button class="nav-link" data-page="rates">Exchange Rates</button>
+        <button class="nav-link" data-page="history">History</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false">☀</button>
+        <button class="avatar-button" id="aboutButton" title="About CosmicConvert" aria-label="About CosmicConvert">G</button>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>CURRENCY CONVERTER</div>
+        <h1>Exchange Beyond <span>Borders</span></h1>
+        <p>Convert currencies across the world — because value, like the universe,<br class="desktop-break"> knows no boundaries.</p>
+      </section>
+
+      <section class="page-view active" id="convertPage">
+        <div class="convert-layout">
+          <div class="converter-card glass-card">
+            <div class="currency-grid">
+              <div class="currency-side">
+                <label for="fromCurrency">From</label>
+                <div class="select-wrap"><span class="flag" id="fromFlag">🇮🇳</span><select id="fromCurrency" aria-label="Convert from currency"></select><span class="chevron">⌄</span></div>
+                <input id="amountInput" class="amount-input" type="number" min="0" step="any" inputmode="decimal" value="10000" aria-label="Amount to convert">
+              </div>
+              <button class="swap-button" id="swapButton" title="Swap currencies" aria-label="Swap currencies">⇄</button>
+              <div class="currency-side">
+                <label for="toCurrency">To</label>
+                <div class="select-wrap"><span class="flag" id="toFlag">🇺🇸</span><select id="toCurrency" aria-label="Convert to currency"></select><span class="chevron">⌄</span></div>
+                <output id="resultOutput" class="amount-output" aria-live="polite">—</output>
+              </div>
+            </div>
+            <div class="conversion-meta">
+              <div id="rateLine">Select currencies, then click Convert.</div>
+              <div class="rate-change" id="rateChange"></div>
+              <div class="updated-at" id="updatedAt">◷ Waiting to convert</div>
+            </div>
+            <div class="converter-footer">
+              <span class="status-dot"></span><span id="statusText">Ready to convert</span>
+              <button class="text-button" id="refreshButton">↻ Refresh</button>
+              <button class="primary-button" id="convertButton">Convert</button>
+            </div>
+            <p class="error-message" id="errorMessage" role="alert"></p>
+          </div>
+
+          <aside class="orbit-currencies" aria-label="Popular currencies">
+            <div class="orbit-label orbit-usd"><span>🇺🇸</span><b>USD</b><small>US Dollar</small></div>
+            <div class="orbit-label orbit-eur"><span>🇪🇺</span><b>EUR</b><small>Euro</small></div>
+            <div class="orbit-label orbit-gbp"><span>🇬🇧</span><b>GBP</b><small>British Pound</small></div>
+            <div class="orbit-label orbit-jpy"><span>🇯🇵</span><b>JPY</b><small>Japanese Yen</small></div>
+            <div class="orbit-label orbit-inr"><span>🇮🇳</span><b>INR</b><small>Indian Rupee</small></div>
+            <div class="orbit-path"></div>
+          </aside>
+        </div>
+        <div class="quick-actions">
+          <button class="quick-card" data-page="rates"><span class="quick-icon">▥</span><span>Exchange Rates</span></button>
+          <button class="quick-card" id="alertShortcut"><span class="quick-icon">♧</span><span>Rate Alerts</span></button>
+        </div>
+        <div class="quote-card glass-card"><span class="quote-mark">“</span><p>Different currencies,<br>One human economy,<br>A shared planet in a vast universe.</p></div>
+      </section>
+
+      <section class="page-view content-page" id="ratesPage">
+        <div class="section-heading"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Exchange <span>Rates</span></h2><p>Live reference rates against your selected base currency.</p></div><div class="inline-control"><label for="ratesBase">Base currency</label><select id="ratesBase"></select></div></div>
+        <div class="table-wrap glass-card"><table><thead><tr><th>Currency</th><th>Code</th><th>Rate</th><th></th></tr></thead><tbody id="ratesTable"><tr><td colspan="4">Loading rates…</td></tr></tbody></table></div>
+        <p class="small-note" id="ratesNote">Rates are indicative and may differ from provider or bank rates.</p>
+      </section>
+
+      <section class="page-view content-page" id="historyPage">
+        <div class="section-heading"><div><div class="eyebrow">YOUR JOURNEY</div><h2>Conversion <span>History</span></h2><p>Your recent calculations, saved on this device.</p></div><button class="outline-button" id="clearHistory">Clear history</button></div>
+        <div class="table-wrap glass-card"><table><thead><tr><th>Date & time</th><th>Conversion</th><th>To</th><th>Rate</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+        <p class="empty-state" id="historyEmpty">Your conversion history will appear here.</p>
+      </section>
+    </main>
+    <footer><span>© 2026 CosmicConvert</span><span>Made for a world without borders <b>✦</b></span><span>Rates: Frankfurter API</span></footer>
+  </div>
+
+  <dialog id="alertDialog" class="modal glass-card">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="eyebrow">PERSONAL RATE WATCH</div><h2>Create a <span>rate alert</span></h2>
+    <p>Set a target rate for the current currency pair. This alert is stored in this browser; it does not send notifications while the site is closed.</p>
+    <label for="targetRate">Notify me when 1 <b id="alertFrom">INR</b> reaches</label>
+    <input id="targetRate" type="number" min="0.00000001" step="any" placeholder="Enter target rate">
+    <div class="modal-actions"><button class="outline-button" id="cancelAlert">Cancel</button><button class="primary-button" id="saveAlert">Save alert</button></div>
+    <p id="alertFeedback" class="small-note"></p>
+  </dialog>
+  <dialog id="aboutDialog" class="modal glass-card">
+    <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="brand modal-brand"><span class="brand-mark">◉</span><span>Cosmic<span class="brand-accent">Convert</span></span></div>
+    <h2>Exchange beyond <span>borders.</span></h2><p>A small currency tool with a universe-sized point of view. Rates are retrieved from the Frankfurter public API. No account or API key is required.</p>
+    <button class="primary-button" id="closeAbout">Got it</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
